@@ -73,6 +73,7 @@ nnoremap <silent> _ :bprevious<CR>
 " ==========================================================
 
 nnoremap <leader>ie :set tabstop? shiftwidth? expandtab?<CR>
+nnoremap <leader>it8 :set tabstop=4 shiftwidth=4 noexpandtab<CR>
 nnoremap <leader>it4 :set tabstop=4 shiftwidth=4 noexpandtab<CR>
 nnoremap <leader>it2 :set tabstop=2 shiftwidth=2 noexpandtab<CR>:IndentLinesReset<CR>
 nnoremap <leader>is4 :set tabstop=4 shiftwidth=4 expandtab<CR>:IndentLinesReset<CR>
@@ -81,29 +82,6 @@ nnoremap <leader>is2 :set tabstop=2 shiftwidth=2 expandtab<CR>:IndentLinesReset<
 nnoremap <leader>ir :IndentLinesReset<CR>
 nnoremap <leader>id :IndentLinesDisable<CR>
 nnoremap <leader>in :IndentLinesEnable<CR>
-
-" HTML indentation
-" ==========================================================
-
-function! Expander()
-    let line   = getline(".")
-    let col    = col(".")
-    let first  = line[col-2]
-    let second = line[col-1]
-    let third  = line[col]
-    if first ==# ">"
-        if second ==# "<" && third ==# "/"
-            return "\<CR>\<C-o>==\<C-o>O"
-        else
-            return "\<CR>"
-        endif
-    else
-        return "\<CR>"
-    endif
-endfunction
-
-" Insert new indented line after tag
-inoremap <expr> <CR> Expander()
 
 " FZF
 " ==========================================================
@@ -127,13 +105,11 @@ nnoremap <silent> <leader>zf :Filetypes<CR>
 
 nnoremap <leader>ht :GitGutterToggle<CR>
 
-" NERDTree
+" nvim-tree
 " ==========================================================
 
-nnoremap <leader>no :NERDTreeToggle<CR>
-nnoremap <leader>nf :NERDTreeFind<CR>
-nnoremap <leader>nn :NERDTree<CR>
-nnoremap <leader>nc :NERDTreeCWD<CR>
+nnoremap <leader>no :NvimTreeToggle<CR>
+nnoremap <leader>nf :NvimTreeFindFile<CR>
 
 " asterisk
 " ==========================================================
@@ -148,19 +124,6 @@ map g# <Plug>(asterisk-gz#)
 nmap <silent> <C-L> :nohl<CR>
 vmap <silent> <C-L> :nohl<CR>
 
-" incsearch-fuzzy
-" ==========================================================
-
-nmap z/ <Plug>(incsearch-fuzzy-/)
-nmap z? <Plug>(incsearch-fuzzy-?)
-nmap zg/ <Plug>(incsearch-fuzzy-stay)
-
-" UltiSnips
-" ==========================================================
-
-let g:UltiSnipsExpandTrigger="<C-q>"
-let g:UltiSnipsListSnippets="<C-A-q>"
-
 " ALE
 " ==========================================================
 
@@ -170,11 +133,6 @@ nnoremap <leader>cd :ALEDetail<CR>
 nnoremap <leader>cj :ALENextWrap<CR>
 nnoremap <leader>ck :ALEPreviousWrap<CR>
 nnoremap <leader>cc :ALELint<CR>
-
-" emmet
-" ==========================================================
-
-let g:user_emmet_leader_key = '<F2>'
 
 " Maximizer
 " ==========================================================

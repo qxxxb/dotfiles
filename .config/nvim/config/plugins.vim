@@ -1,20 +1,66 @@
-" airline
+" Ayu
 " ==========================================================
 
-let g:airline_theme='wombat'
-let g:airline#extensions#tabline#enabled=1
+let ayucolor="dark"
+colorscheme ayu
 
-if !exists('g:airline_symbols')
-let g:airline_symbols = {}
-endif
+" Make line numbers more readable
+highlight LineNr ctermfg=DarkGrey guifg=#6A737D
 
-let g:airline_symbols.dirty='*'
+" Higlight markdown code
+highlight link markdownCode String
+highlight link markdownCodeBlock String
 
-let g:airline_mode_map = {
-    \ 'n'  : 'N',
-    \ 'ni' : 'N',
-    \ 'no' : 'N'
-    \ }
+" The default is red text on white bg, which is hard to read
+highlight ErrorMsg guifg=#FF3333 guibg=#0F1419 gui=NONE cterm=NONE term=NONE
+highlight Error guifg=#FF3333 guibg=#0F1419 gui=NONE cterm=NONE term=NONE
+
+" Tweak some nvim-tree colors
+highlight Directory guifg=#B8CC52
+highlight link NvimTreeFolderIcon String
+
+" Higlight the current search result differently
+highlight Search guibg=#FFB454
+highlight CurSearch guibg=#FFEE99 gui=bold
+
+" lualine
+" ==========================================================
+
+lua << END
+local custom_ayu = require'lualine.themes.ayu'
+
+-- Change the default bright blue to a more pleasant grey
+custom_ayu.normal.a.bg = '#bfbdb4'
+-- Make the filename more noticeable
+custom_ayu.normal.c.fg = '#87919c'
+-- Inactive status bars should have a visible bg so you can see where window splits are
+custom_ayu.inactive.c = { fg = '#9aa4ae', bg = '#1c2128' }
+
+require('lualine').setup {
+    options = {
+        theme  = custom_ayu
+    },
+    tabline = {
+        lualine_a = {
+            -- Give the inactive buffers a dimmed fg and bg
+            {
+                'buffers',
+                buffers_color = {
+                    inactive = {
+                        fg = '#9aa4ae',
+                        bg = '#243340'
+                    }
+                }
+            }
+        },
+        lualine_b = {},
+        lualine_c = {},
+        lualine_x = {},
+        lualine_y = {},
+        lualine_z = {'tabs'},
+    },
+}
+END
 
 " indentLine
 " ==========================================================
@@ -36,39 +82,12 @@ let g:gitgutter_enabled=0
 " Update more quickly
 set updatetime=500
 
-" NERDTree
+" nvim-tree
 " ==========================================================
 
-" Quit NERDTree after opening file
-let NERDTreeQuitOnOpen=1
-
-" Minimal UI
-let g:NERDTreeMinimalUI=1
-
-" lengthmatters
-" ==========================================================
-
-let g:lengthmatters_excluded=[
-    \ 'unite',
-    \ 'tagbar',
-    \ 'startify',
-    \ 'gundo',
-    \ 'vimshell',
-    \ 'w3m',
-    \ 'nerdtree',
-    \ 'help',
-    \ 'qf',
-    \ 'dirvish',
-    \ 'far_vim',
-    \ 'json'
-    \ ]
-
-let g:lengthmatters_on_by_default=0
-
-" anzu
-" ==========================================================
-
-let g:airline#extensions#anzu#enabled=0
+lua << EOF
+require("nvim-tree").setup()
+EOF
 
 " ALE
 " ==========================================================
@@ -80,35 +99,7 @@ let g:ale_fixers['python']=['black']
 let g:ale_fixers['javascript']=['prettier', 'eslint']
 let g:ale_fixers['vue']=['prettier', 'eslint']
 
-" let g:ale_rust_cargo_use_clippy=1
-" let g:ale_fixers['rust']=['rustfmt']
-" let g:ale_c_parse_compile_commands=1
-
 " matchup
 " ==========================================================
 
 let g:matchup_matchparen_status_offscreen=0
-
-" ==========================================================
-" closetag
-" ==========================================================
-
-let g:closetag_filenames='*.html,*.xhtml,*.phtml,*.php'
-
-" markdown
-" ==========================================================
-
-let g:vim_markdown_new_list_item_indent=2
-let g:vim_markdown_conceal=0
-let g:vim_markdown_conceal_code_blocks=0
-let g:vim_markdown_folding_disabled=1
-
-" UltiSnips
-" ==========================================================
-
-let g:UltiSnipsSnippetDirectories=["UltiSnips", $HOME . "/.config/nvim/UltiSnips"]
-
-" gutentags
-" ==========================================================
-
-let g:gutentags_ctags_exclude=["*.min.js", "*.min.css", ".git", "node_modules"]

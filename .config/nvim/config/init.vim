@@ -6,21 +6,23 @@ endif
 
 silent! if plug#begin('~/.local/share/nvim/plugged')
     " Pretty statusline
-    Plug 'vim-airline/vim-airline'
-    Plug 'vim-airline/vim-airline-themes'
+    Plug 'nvim-lualine/lualine.nvim'
+
+    " Ayu theme
+    Plug 'ayu-theme/ayu-vim'
 
     " Extra highlighting on NERDTree
     Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
 
     " File tree
-    Plug 'scrooloose/nerdtree'
+    Plug 'nvim-tree/nvim-tree.lua'
+
+    " Icons
+    Plug 'nvim-tree/nvim-web-devicons'
 
     " Fuzzy finder
     Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
     Plug 'junegunn/fzf.vim'
-
-    " Tag outline viewer; show current tag in status bar
-    Plug 'majutsushi/tagbar'
 
     " Temporarily maximize splits (and restore it)
     Plug 'szw/vim-maximizer'
@@ -35,7 +37,7 @@ silent! if plug#begin('~/.local/share/nvim/plugged')
     Plug 'Yggdroot/indentLine'
 
     " Simple completion with <TAB>
-    Plug 'ajh17/VimCompletesMe'
+    Plug 'vim-scripts/VimCompletesMe'
 
     " Whitespace management
     Plug 'ntpeters/vim-better-whitespace'
@@ -52,12 +54,6 @@ silent! if plug#begin('~/.local/share/nvim/plugged')
     " Word case utilities for searching and editing
     Plug 'tpope/vim-abolish'
 
-    " incsearch (dependency of `incsearch-fuzzy`)
-    Plug 'haya14busa/incsearch.vim'
-
-    " Fuzzy incsearch
-    Plug 'haya14busa/incsearch-fuzzy.vim'
-
     " Show search count
     Plug 'osyo-manga/vim-anzu'
 
@@ -66,12 +62,6 @@ silent! if plug#begin('~/.local/share/nvim/plugged')
 
     " Comment operator
     Plug 'tpope/vim-commentary'
-
-    " Snippet engine
-    Plug 'SirVer/ultisnips'
-
-    " Snippets
-    Plug 'honza/vim-snippets'
 
     " New text object based on indentation
     Plug 'michaeljsmith/vim-indent-object'
@@ -82,11 +72,6 @@ silent! if plug#begin('~/.local/share/nvim/plugged')
     " Subword motions
     Plug 'chaoren/vim-wordmotion'
 
-    Plug 'mattn/emmet-vim'
-
-    " Autoclose HTML tags
-    Plug 'alvan/vim-closetag'
-
     " Git integration
     Plug 'tpope/vim-fugitive'
 
@@ -95,8 +80,6 @@ silent! if plug#begin('~/.local/share/nvim/plugged')
 
     " Repeat action from plugin
     Plug 'tpope/vim-repeat'
-
-    " Plug 'edkolev/tmuxline.vim'
 
     Plug 'qpkorr/vim-bufkill'
 
