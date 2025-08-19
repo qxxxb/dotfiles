@@ -1,6 +1,9 @@
 export EDITOR=nvim
 export VISUAL=nvim
 
+autoload -Uz compinit
+compinit
+
 setopt AUTO_CD
 setopt interactivecomments
 
@@ -56,3 +59,4 @@ ZSH_HIGHLIGHT_STYLES[comment]='fg=#5c6773'
 alias ls='eza'
 alias l='eza -lah'
 alias yd='pwd | tr -d "\n" | pbcopy'
+alias icl='"/Users/mooshiang/Library/Mobile Documents/com~apple~icloud~applecorporate/Documents/Documents"'
